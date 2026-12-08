@@ -65,6 +65,18 @@ as damaged after a download, but Gatekeeper still asks for confirmation. The Win
 Each release therefore carries SHA-256 checksums (`SHA256SUMS-*.txt`), and the release text says so. A Developer ID
 and notarisation are not planned for now (cost); see issue #12 (until 0.2.0: #1 macOS, #2 Windows).
 
+## Dependency alerts (Dependabot, `pnpm audit`)
+
+Fixed on 2026-12-08 without forcing any version: `vue-i18n` and `@intlify/*` 11.4.27 (all alerts that ship in the app),
+and in the lockfile, within the ranges electron-builder asks for, `cross-spawn` 7.1.2 and `tar` 7.5.24.
+
+Open and accepted: `tar` (below 8), `minimatch` (below 11) and `glob` (below 14). They come only from electron-builder
+26, which builds the installers and is not part of the app; it extracts only its own downloads (Electron, NSIS).
+The fixes are in new major versions that electron-builder 26 does not accept, so they are not forced with
+`pnpm.overrides`. The clean fix is electron-builder 27 (`tar ^8`, `minimatch ^11`; alpha on 2026-12-08): once it is
+stable, update it, then build all three installers with the Installers workflow (started by hand) and test them.
+`node-gyp` (through `@electron/rebuild`) may still pull in `tar` 7 then.
+
 ## Open questions (for a lawyer, if one is consulted later)
 
 The maintainer decided on 2026-10-21 not to consult a lawyer before publication. The questions stay open; the
