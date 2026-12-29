@@ -3,7 +3,7 @@
 Checklist for the maintainer, and the texts of the releases. Nothing here is done automatically: the tag and the
 release text are the maintainer's decision.
 
-Published: the repository is public; v0.2.0 (2026-10-23) was the first release, then v0.3.0 (2026-10-26), v0.4.0 and v0.4.1 (2026-10-28), v0.5.0 (2026-11-16). Their texts are at the end of this file.
+Published: the repository is public; v0.2.0 (2026-10-23) was the first release, then v0.3.0 (2026-10-26), v0.4.0 and v0.4.1 (2026-10-28), v0.5.0 (2026-11-16), v0.5.1 (2026-12-29). Their texts are at the end of this file.
 
 ## Before every tag
 
@@ -100,7 +100,7 @@ five of the review are in `local/legal-review-2026-10-21.md`. Among them:
 
 Reply template if a maker complains: [CEASE-AND-DESIST-RESPONSE.md](CEASE-AND-DESIST-RESPONSE.md).
 
-## Text of the release v0.5.1 (draft)
+## Text of the release v0.5.1 (published 2026-12-29)
 
 **BallisticaInterna 0.5.1: interior ballistics for rifle handloads**
 
