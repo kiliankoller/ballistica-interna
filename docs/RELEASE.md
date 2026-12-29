@@ -69,11 +69,15 @@ and notarisation are not planned for now (cost); see issue #12 (until 0.2.0: #1 
 
 Fixed on 2026-12-08 without forcing any version: `vue-i18n` and `@intlify/*` 11.4.27 (all alerts that ship in the app),
 and in the lockfile, within the ranges electron-builder asks for, `cross-spawn` 7.1.2 and `tar` 7.5.24.
+Fixed on 2026-12-29: `vite` 8.3.8 (code execution through a dev server exposed with `--host`; not used here, and vite is
+not part of the app).
 
-Open and accepted: `tar` (below 8), `minimatch` (below 11) and `glob` (below 14). They come only from electron-builder
+Open and accepted: `tar` (below 8), `minimatch` (below 11), `glob` (below 14) and `semver` (7.7.4, fixed in 7.8.6;
+electron-builder 26 asks for `~7.7.3`). They come only from electron-builder
 26, which builds the installers and is not part of the app; it extracts only its own downloads (Electron, NSIS).
 The fixes are in new major versions that electron-builder 26 does not accept, so they are not forced with
-`pnpm.overrides`. The clean fix is electron-builder 27 (`tar ^8`, `minimatch ^11`; alpha on 2026-12-08): once it is
+`pnpm.overrides`. The clean fix is electron-builder 27 (`tar ^8`, `minimatch ^11`, `semver ~7.8.6`; still alpha on
+2026-12-29): once it is
 stable, update it, then build all three installers with the Installers workflow (started by hand) and test them.
 `node-gyp` (through `@electron/rebuild`) may still pull in `tar` 7 then.
 
