@@ -100,6 +100,49 @@ five of the review are in `local/legal-review-2026-10-21.md`. Among them:
 
 Reply template if a maker complains: [CEASE-AND-DESIST-RESPONSE.md](CEASE-AND-DESIST-RESPONSE.md).
 
+## Text of the release v0.5.1 (draft)
+
+**BallisticaInterna 0.5.1: interior ballistics for rifle handloads**
+
+A maintenance release: Electron and the bundled libraries are updated, with security fixes. No new functions. The
+calculation and the master data are unchanged: every load gives the same result as in 0.5.0.
+
+**Warning: this is a simulation, not load data.** The calculated pressure can be too low at any fill ratio, most
+at low fill. The real pressure can be higher than shown. Never load on the basis of this app alone; use only the
+makers' published load data, start with the starting load and never exceed the maximum load. Reloading is
+dangerous and can cause serious injury or death.
+
+Updated since 0.5.0
+- Electron 45.8.2 (was 45.0.0), the browser engine the app runs in.
+- vue-i18n 11.5.3 (was 11.4.16, with known security advisories), Vue 3.5.48, Element Plus 2.14.10, Pinia 4.1.1 and
+  better-sqlite3 13.2.0.
+- The tools that build the app and the installers.
+
+How accurate it is (unchanged since 0.4.0)
+- Velocity: about 3.4 % rms against the makers' measured loads. Pressure: about 13 % rms, 12.8 % on loads held out
+  of the fit. By powder maker the typical range is ±2 to ±5 % in velocity and ±8 to ±15 % in pressure. It is no
+  safety margin.
+
+Known limitations
+- [#12](https://github.com/kiliankoller/ballistica-interna/issues/12) The installers are not signed. macOS: open the
+  app once via System Settings → Privacy & Security → Open Anyway. Windows: SmartScreen: More info → Run anyway.
+- [#13](https://github.com/kiliankoller/ballistica-interna/issues/13) Pressure deviates about 13 % rms from
+  measured loads and can be too low at any fill ratio, most below 90 %. It is no safety margin.
+- [#5](https://github.com/kiliankoller/ballistica-interna/issues/5) Handguns are not supported.
+- The derived case capacities are not yet compared with measured water capacities
+  ([docs/MODEL.md](https://github.com/kiliankoller/ballistica-interna/blob/main/docs/MODEL.md#case-capacity)).
+- No powders of Hodgdon, Ramshot, IMR, Winchester and Alliant (their terms forbid using the load data).
+
+Compare the SHA-256 checksum (`SHA256SUMS-*.txt`, attached to this release) with your download before you start
+an installer: `shasum -a 256 <file>` on macOS, `sha256sum <file>` on Linux, `certutil -hashfile <file> SHA256`
+on Windows.
+
+Provided free of charge and without warranty; liability is excluded to the extent permitted by law
+([DISCLAIMER.md](https://github.com/kiliankoller/ballistica-interna/blob/main/DISCLAIMER.md)). Licences: code
+GPL-3.0-or-later, data (`data/*.csv`) ODbL 1.0 with attribution (NOTICE). Not affiliated with, endorsed by or
+sponsored by any maker, the C.I.P. or GRT. No outside contributions, no donations (see CONTRIBUTING.md). Security
+reports: GitHub private vulnerability reporting (SECURITY.md).
+
 ## Text of the release v0.5.0 (published 2026-11-16)
 
 **BallisticaInterna 0.5.0: interior ballistics for rifle handloads**
